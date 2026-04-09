@@ -23,6 +23,17 @@ import {
 import Sidebar from '../components/dashboard/Sidebar'
 import StatsHeader from '../components/dashboard/StatsHeader'
 import DashboardLayout from '../components/dashboard/DashboardLayout'
+import Orders from './Orders'
+import CreateOrder from './CreateOrder'
+import { OrderDraftProvider } from '../context/OrderDraftContext'
+import ProductsModule from './ProductsModule'
+import UpsellsModule from './UpsellsModule'
+import CouponsModule from './CouponsModule'
+import CustomersModule from './CustomersModule'
+import StoreModule from './StoreModule'
+import InsightsModule from './InsightsModule'
+import InvoicesModule from './InvoicesModule'
+import SettingsModule from './SettingsModule'
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080'
 
@@ -71,7 +82,7 @@ function formatStoreName(slug) {
 
 export default function StoreDashboard() {
   const navigate = useNavigate()
-  const { storeId } = useParams()
+  const { storeId, module, submodule } = useParams()
 
   const [mobileOpen, setMobileOpen] = useState(false)
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false)
@@ -90,6 +101,7 @@ export default function StoreDashboard() {
     planName: 'Default',
   })
   const [range, setRange] = useState('today')
+  const [ordersCount, setOrdersCount] = useState(0)
 
   const firstName = useMemo(() => deriveFirstName(), [])
 
@@ -129,6 +141,7 @@ export default function StoreDashboard() {
           sales: ordersResponse.data?.sales || 0,
           chart: Array.isArray(ordersResponse.data?.chart) ? ordersResponse.data.chart : [],
         })
+        setOrdersCount(ordersResponse.data?.orders || 0)
 
         setSubscription({
           aiCredit: subscriptionResponse.data?.aiCredit ?? 0,
@@ -151,6 +164,76 @@ export default function StoreDashboard() {
     { key: 'year', label: 'This year' },
   ]
 
+  const renderStoreModule = () => {
+    if (module === 'orders' && submodule === 'new') {
+      return (
+        <OrderDraftProvider>
+          <CreateOrder storeId={storeId} currency="SAR" />
+        </OrderDraftProvider>
+      )
+    }
+
+    if (module === 'orders' && submodule === 'abandoned') {
+      return <Orders storeId={storeId} mode="abandoned" currency="SAR" />
+    }
+
+    if (module === 'orders') {
+      return (
+        <Orders
+          storeId={storeId}
+          mode="all"
+          currency="SAR"
+          onOrdersCountChange={(nextCount) => setOrdersCount(nextCount)}
+        />
+      )
+    }
+
+    if (module === 'products') {
+      const section = submodule || 'all'
+      return <ProductsModule storeId={storeId} section={section} />
+    }
+
+    if (module === 'up-sells') {
+      const section = submodule || 'all'
+      return <UpsellsModule storeId={storeId} section={section} />
+    }
+
+    if (module === 'coupons') {
+      const section = submodule || 'all'
+      return <CouponsModule storeId={storeId} section={section} />
+    }
+
+    if (module === 'customers') {
+      const section = submodule || 'all'
+      return <CustomersModule storeId={storeId} section={section} />
+    }
+
+    if (module === 'store' || module === 'store-settings') {
+      const section = submodule || 'theme'
+      return <StoreModule section={section} />
+    }
+
+    if (module === 'insights') {
+      return <InsightsModule />
+    }
+
+    if (module === 'invoices') {
+      return <InvoicesModule />
+    }
+
+    if (module === 'settings') {
+      return <SettingsModule />
+    }
+
+    const moduleLabel = (module || '').replaceAll('-', ' ')
+    return (
+      <div className="mx-auto w-full max-w-7xl rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+        <h1 className="text-4xl font-semibold tracking-tight text-gray-900">{moduleLabel || 'Module'}</h1>
+        <p className="mt-3 text-base text-gray-500">This section is being prepared.</p>
+      </div>
+    )
+  }
+
   return (
     <DashboardLayout
       sidebarCollapsed={sidebarCollapsed}
@@ -164,7 +247,7 @@ export default function StoreDashboard() {
           storeId={storeId}
           storeName={formatStoreName(store?.slug)}
           storeSlug={store?.slug || 'maroc-gadgets'}
-          ordersCount={summary.orders || 0}
+          ordersCount={ordersCount || summary.orders || 0}
         />
       }
       header={
@@ -177,10 +260,13 @@ export default function StoreDashboard() {
         />
       }
     >
+      {module ? (
+        renderStoreModule()
+      ) : (
       <div className="mx-auto w-full max-w-7xl rounded-2xl border border-gray-200 bg-white p-4 shadow-sm sm:p-5 lg:p-6">
             <div className="text-center">
               <h1 className="text-2xl font-bold tracking-tight text-gray-900 md:text-3xl lg:text-4xl">
-                Welcome back <span className="text-[#1D4ED8]">{firstName.toUpperCase()}</span>,
+                Welcome back <span className="text-primary">{firstName.toUpperCase()}</span>,
               </h1>
             </div>
 
@@ -194,7 +280,7 @@ export default function StoreDashboard() {
                     onClick={() => setRange(tab.key)}
                     className={`rounded-xl border px-4 py-2 text-sm font-medium transition ${
                       active
-                        ? 'border-[#1D4ED8] bg-[#1D4ED8] text-white'
+                        ? 'border-primary bg-primary text-white'
                         : 'border-gray-200 bg-white text-gray-700 hover:bg-gray-50'
                     }`}
                   >
@@ -210,7 +296,7 @@ export default function StoreDashboard() {
               <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-3">
                 <article className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm sm:p-5">
                   <div className="flex items-center gap-2 text-base text-gray-500">
-                    <span className="grid h-8 w-8 place-items-center rounded-lg bg-[#1D4ED8]/10 text-[#1D4ED8]">
+                    <span className="grid h-8 w-8 place-items-center rounded-lg bg-primary-tint text-primary">
                       <ShoppingBag size={16} />
                     </span>
                     Orders
@@ -220,7 +306,7 @@ export default function StoreDashboard() {
 
                 <article className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm sm:p-5">
                   <div className="flex items-center gap-2 text-base text-gray-500">
-                    <span className="grid h-8 w-8 place-items-center rounded-lg bg-[#1D4ED8]/10 text-[#1D4ED8]">
+                    <span className="grid h-8 w-8 place-items-center rounded-lg bg-primary-tint text-primary">
                       <Wallet size={16} />
                     </span>
                     Average Order Value
@@ -230,7 +316,7 @@ export default function StoreDashboard() {
 
                 <article className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm sm:p-5">
                   <div className="flex items-center gap-2 text-base text-gray-500">
-                    <span className="grid h-8 w-8 place-items-center rounded-lg bg-[#1D4ED8]/10 text-[#1D4ED8]">
+                    <span className="grid h-8 w-8 place-items-center rounded-lg bg-primary-tint text-primary">
                       <Eye size={16} />
                     </span>
                     Visits
@@ -277,7 +363,7 @@ export default function StoreDashboard() {
                   </div>
 
                   <div className="flex h-[320px] flex-col items-center justify-center text-center">
-                    <div className="grid h-20 w-20 place-items-center rounded-full bg-[#1D4ED8]/10 text-[#1D4ED8]">
+                    <div className="grid h-20 w-20 place-items-center rounded-full bg-primary-tint text-primary">
                       <Ticket size={34} />
                     </div>
                     <p className="mt-4 text-2xl font-semibold text-gray-900 md:text-3xl">No Top Products Yet</p>
@@ -293,25 +379,25 @@ export default function StoreDashboard() {
                 <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
                   <article className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
                     <div className="flex items-center gap-3 text-base font-medium text-gray-800">
-                      <PlayCircle size={20} className="text-[#1D4ED8]" />
+                      <PlayCircle size={20} className="text-primary" />
                       Video tutorials
                     </div>
                   </article>
                   <article className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
                     <div className="flex items-center gap-3 text-base font-medium text-gray-800">
-                      <BookOpen size={20} className="text-[#1D4ED8]" />
+                      <BookOpen size={20} className="text-primary" />
                       Blog
                     </div>
                   </article>
                   <article className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
                     <div className="flex items-center gap-3 text-base font-medium text-gray-800">
-                      <CircleHelp size={20} className="text-[#1D4ED8]" />
+                      <CircleHelp size={20} className="text-primary" />
                       FAQs
                     </div>
                   </article>
                   <article className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
                     <div className="flex items-center gap-3 text-base font-medium text-gray-800">
-                      <MessageSquare size={20} className="text-[#1D4ED8]" />
+                      <MessageSquare size={20} className="text-primary" />
                       Help center
                     </div>
                   </article>
@@ -319,6 +405,7 @@ export default function StoreDashboard() {
               </section>
             </section>
       </div>
+      )}
     </DashboardLayout>
   )
 }

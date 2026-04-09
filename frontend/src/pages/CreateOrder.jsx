@@ -1,15 +1,21 @@
 import { useEffect, useMemo, useState } from 'react'
 import axios from 'axios'
-import { Search } from 'lucide-react'
+import { CircleAlert, Search } from 'lucide-react'
 import { useLocation, useNavigate } from 'react-router-dom'
 import { useOrderDraft } from '../context/OrderDraftContext'
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080'
-const STOREY_BLUE = '#1D4ED8'
 
 function money(value) {
   const amount = Number(value || 0)
   return amount.toFixed(2)
+}
+
+function displayCurrency(currency) {
+  if (currency === 'SAR') {
+    return 'ريال سعودي'
+  }
+  return currency
 }
 
 export default function CreateOrder({ storeId, currency = 'SAR', resetToken = 0 }) {
@@ -41,6 +47,8 @@ export default function CreateOrder({ storeId, currency = 'SAR', resetToken = 0 
     const vat = Number(form.vat || 0)
     return Math.max(0, subtotal - coupon - discount + shippingFee + vat)
   }, [form.coupon, form.discountAmount, form.shippingFee, form.subtotal, form.vat])
+
+  const currencyLabel = displayCurrency(currency)
 
   useEffect(() => {
     if (!hasUnsavedChanges) {
@@ -117,7 +125,7 @@ export default function CreateOrder({ storeId, currency = 'SAR', resetToken = 0 
 
       <div className="mt-5 grid grid-cols-1 gap-4 xl:grid-cols-[2fr_1fr]">
         <article className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
-          <div className="flex items-center gap-2 rounded-xl border border-slate-200 px-3 py-2.5">
+          <div className="flex items-center gap-2 rounded-xl border border-slate-200 px-3 py-2.5 focus-within:border-primary focus-within:ring-2 focus-within:ring-primary/20">
             <Search size={18} className="text-slate-400" />
             <input
               type="text"
@@ -127,6 +135,12 @@ export default function CreateOrder({ storeId, currency = 'SAR', resetToken = 0 
               placeholder="Search for products"
             />
           </div>
+
+          {form.productSearch ? (
+            <div className="mt-3 rounded-xl border border-primary bg-primary-tint px-4 py-3 text-slate-800">
+              <p className="font-medium">{form.productSearch}</p>
+            </div>
+          ) : null}
 
           <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-3">
             <label className="block">
@@ -164,7 +178,10 @@ export default function CreateOrder({ storeId, currency = 'SAR', resetToken = 0 
           </div>
 
           <div className="mt-5 rounded-xl border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-blue-700">
-            No shipping forms found, please add shipping options and try again
+            <p className="inline-flex items-center gap-2">
+              <CircleAlert size={16} />
+              <span>No shipping forms found, please add <a href="#" className="font-semibold underline">shipping options</a> and <a href="#" className="font-semibold underline">try again</a></span>
+            </p>
           </div>
 
           <div className="mt-5 overflow-x-auto rounded-xl border border-slate-200">
@@ -181,12 +198,12 @@ export default function CreateOrder({ storeId, currency = 'SAR', resetToken = 0 
               </thead>
               <tbody>
                 <tr className="text-slate-700">
-                  <td className="px-4 py-3">{money(form.subtotal)} {currency}</td>
-                  <td className="px-4 py-3">-{money(form.coupon)} {currency}</td>
-                  <td className="px-4 py-3">-{money(form.discountAmount)} {currency}</td>
-                  <td className="px-4 py-3">{money(form.shippingFee)} {currency}</td>
-                  <td className="px-4 py-3">{money(form.vat)} {currency}</td>
-                  <td className="px-4 py-3 font-semibold text-[#1D4ED8]">{money(total)} {currency}</td>
+                  <td className="px-4 py-3">{money(form.subtotal)} {currencyLabel}</td>
+                  <td className="px-4 py-3">- {money(form.coupon)} {currencyLabel}</td>
+                  <td className="px-4 py-3">-{money(form.discountAmount)} {currencyLabel}</td>
+                  <td className="px-4 py-3">{money(form.shippingFee)} {currencyLabel}</td>
+                  <td className="px-4 py-3">{money(form.vat)} {currencyLabel}</td>
+                  <td className="px-4 py-3 font-semibold text-primary">{money(total)} {currencyLabel}</td>
                 </tr>
               </tbody>
             </table>
@@ -206,7 +223,7 @@ export default function CreateOrder({ storeId, currency = 'SAR', resetToken = 0 
 
         <div className="space-y-4">
           <article className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
-            <h2 className="text-3xl font-semibold tracking-tight text-slate-900">Find or create a customer</h2>
+            <h2 className="text-4xl font-semibold tracking-tight text-slate-900">Find or create a customer</h2>
             <div className="mt-4 space-y-2">
               <div className="flex items-center gap-2 rounded-xl border border-slate-200 px-3 py-2.5">
                 <Search size={18} className="text-slate-400" />
@@ -229,7 +246,7 @@ export default function CreateOrder({ storeId, currency = 'SAR', resetToken = 0 
           </article>
 
           <article className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
-            <h2 className="text-3xl font-semibold tracking-tight text-slate-900">Tags</h2>
+            <h2 className="text-4xl font-semibold tracking-tight text-slate-900">Tags</h2>
             <input
               type="text"
               value={form.tags}
@@ -249,8 +266,7 @@ export default function CreateOrder({ storeId, currency = 'SAR', resetToken = 0 
             type="button"
             onClick={saveOrder}
             disabled={saving}
-            className="rounded-xl px-6 py-2.5 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-70"
-            style={{ backgroundColor: STOREY_BLUE }}
+            className="rounded-xl bg-primary px-6 py-2.5 text-sm font-semibold text-white transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-70"
           >
             {saving ? 'Saving...' : 'Save'}
           </button>

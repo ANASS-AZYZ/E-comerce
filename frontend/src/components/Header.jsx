@@ -3,8 +3,6 @@ import { LogOut } from 'lucide-react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import BrandLogo from './BrandLogo'
 
-const PRIMARY = '#1D4ED8'
-
 function parseJwtPayload(token) {
   try {
     const payloadBase64 = token.split('.')[1]
@@ -152,8 +150,7 @@ export default function Header({ mode = 'marketing', onLogout: onLogoutProp }) {
       <div className="ml-auto flex items-center gap-2 sm:gap-3">
         <Link
           to="/signup"
-          className="rounded-xl px-4 py-2 text-sm font-semibold text-white transition hover:opacity-95 sm:px-6 sm:py-3 sm:text-base"
-          style={{ backgroundColor: PRIMARY }}
+          className="rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-white transition hover:bg-primary-hover sm:px-6 sm:py-3 sm:text-base"
         >
           Sign Up
         </Link>

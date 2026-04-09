@@ -235,7 +235,7 @@ function SupportSection() {
       </div>
 
       <div className="mt-4 flex justify-end">
-        <button className="rounded-xl bg-pink-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-pink-700">Send request</button>
+        <button className="rounded-xl bg-primary px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-primary-hover">Send request</button>
       </div>
     </section>
   )

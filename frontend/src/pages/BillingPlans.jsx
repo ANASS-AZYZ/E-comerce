@@ -1,11 +1,10 @@
 import { useEffect, useMemo, useState } from 'react'
 import axios from 'axios'
-import { Check, Crown, Sparkles } from 'lucide-react'
+import { Check, Sparkles } from 'lucide-react'
 import { Link, useNavigate } from 'react-router-dom'
 import BrandLogo from '../components/BrandLogo'
 
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:8080'
-const STOREY_BLUE = '#1D4ED8'
 
 const plans = [
   {
@@ -68,7 +67,7 @@ function PaymentSimulationModal({ open, selectedPlan, billingCycle, processing, 
         <p className="mt-2 text-sm text-slate-600">
           Simulated checkout for <span className="font-semibold text-slate-900">{selectedPlan.key}</span>
         </p>
-        <p className="mt-1 text-sm font-semibold" style={{ color: STOREY_BLUE }}>{amountLabel}</p>
+        <p className="mt-1 text-sm font-semibold text-primary">{amountLabel}</p>
 
         {error ? <p className="mt-3 text-sm text-red-600">{error}</p> : null}
 
@@ -76,7 +75,7 @@ function PaymentSimulationModal({ open, selectedPlan, billingCycle, processing, 
           <button
             type="button"
             onClick={onCancel}
-            className="rounded-xl border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
+            className="rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-white transition hover:bg-primary-hover"
             disabled={processing}
           >
             Cancel
@@ -84,8 +83,7 @@ function PaymentSimulationModal({ open, selectedPlan, billingCycle, processing, 
           <button
             type="button"
             onClick={onConfirm}
-            className="rounded-xl px-4 py-2 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-70"
-            style={{ backgroundColor: STOREY_BLUE }}
+            className="rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-white transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:opacity-70"
             disabled={processing}
           >
             {processing ? 'Processing...' : 'Simulate Payment'}
@@ -221,7 +219,7 @@ export default function BillingPlans() {
           <button
             type="button"
             onClick={() => navigate(-1)}
-            className="rounded-xl border border-slate-300 px-3 py-1.5 text-sm font-semibold text-slate-700 hover:bg-slate-50"
+            className="rounded-xl bg-primary px-3 py-1.5 text-sm font-semibold text-white hover:bg-primary-hover"
           >
             Back
           </button>
@@ -238,9 +236,8 @@ export default function BillingPlans() {
               type="button"
               onClick={() => setBillingCycle('monthly')}
               className={`rounded-xl px-4 py-2 text-sm font-semibold transition ${
-                billingCycle === 'monthly' ? 'text-white' : 'text-slate-600 hover:bg-slate-50'
+                billingCycle === 'monthly' ? 'bg-primary text-white' : 'text-slate-600 hover:bg-slate-50'
               }`}
-              style={billingCycle === 'monthly' ? { backgroundColor: STOREY_BLUE } : undefined}
             >
               Monthly billing
             </button>
@@ -248,15 +245,14 @@ export default function BillingPlans() {
               type="button"
               onClick={() => setBillingCycle('annual')}
               className={`rounded-xl px-4 py-2 text-sm font-semibold transition ${
-                billingCycle === 'annual' ? 'text-white' : 'text-slate-600 hover:bg-slate-50'
+                billingCycle === 'annual' ? 'bg-primary text-white' : 'text-slate-600 hover:bg-slate-50'
               }`}
-              style={billingCycle === 'annual' ? { backgroundColor: STOREY_BLUE } : undefined}
             >
               Annual billing
             </button>
           </div>
 
-          <p className="mt-3 text-sm font-semibold" style={{ color: STOREY_BLUE }}>
+          <p className="mt-3 text-sm font-semibold text-primary">
             Go yearly and get 2 months FREE!
           </p>
         </section>
@@ -264,12 +260,12 @@ export default function BillingPlans() {
         {pageError ? <p className="mt-4 text-center text-sm text-red-600">{pageError}</p> : null}
         {pageSuccess ? <p className="mt-4 text-center text-sm text-emerald-700">{pageSuccess}</p> : null}
 
-        <section className="mt-8 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm sm:p-6">
+        <section className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-5">
             {plans.map((plan) => {
               const isCurrent = currentPlan === plan.key
               const cardClass = isCurrent
-                ? 'border-[#1D4ED8] bg-[#1D4ED8]/5 ring-1 ring-[#1D4ED8]/20'
+                ? 'border-primary bg-primary-tint ring-1 ring-primary/25'
                 : 'border-slate-200 bg-white hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-md'
 
               return (
@@ -280,7 +276,7 @@ export default function BillingPlans() {
                   <div className="mb-4 flex items-center justify-between gap-2">
                     <h2 className="text-2xl font-semibold tracking-tight text-slate-900">{plan.key}</h2>
                     {isCurrent ? (
-                      <span className="inline-flex items-center gap-1 rounded-full bg-[#1D4ED8] px-2.5 py-1 text-xs font-semibold text-white">
+                      <span className="inline-flex items-center gap-1 rounded-full bg-primary px-2.5 py-1 text-xs font-semibold text-white">
                         <Check size={12} />
                         Current Plan
                       </span>
@@ -296,8 +292,7 @@ export default function BillingPlans() {
                       type="button"
                       onClick={() => openCheckout(plan)}
                       disabled={isCurrent || loadingPlan}
-                      className="w-full rounded-xl px-4 py-2 text-sm font-semibold text-white transition hover:opacity-90 disabled:cursor-not-allowed disabled:bg-slate-300"
-                      style={{ backgroundColor: isCurrent ? undefined : STOREY_BLUE }}
+                      className="w-full rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-white transition hover:bg-primary-hover disabled:cursor-not-allowed disabled:bg-slate-300"
                     >
                       {isCurrent ? 'Current Plan' : 'Upgrade now'}
                     </button>
@@ -371,3 +366,5 @@ export default function BillingPlans() {
     </div>
   )
 }
+
+
