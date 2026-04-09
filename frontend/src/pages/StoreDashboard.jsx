@@ -1,28 +1,10 @@
 ﻿import { useEffect, useMemo, useState } from 'react'
 import axios from 'axios'
-import {
-  BookOpen,
-  CircleHelp,
-  Eye,
-  MessageSquare,
-  PlayCircle,
-  ShoppingBag,
-  Ticket,
-  Wallet,
-} from 'lucide-react'
 import { useNavigate, useParams } from 'react-router-dom'
-import {
-  CartesianGrid,
-  Line,
-  LineChart,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from 'recharts'
 import Sidebar from '../components/dashboard/Sidebar'
 import StatsHeader from '../components/dashboard/StatsHeader'
 import DashboardLayout from '../components/dashboard/DashboardLayout'
+import Overview from '../components/dashboard/Overview'
 import Orders from './Orders'
 import CreateOrder from './CreateOrder'
 import { OrderDraftProvider } from '../context/OrderDraftContext'
@@ -263,148 +245,13 @@ export default function StoreDashboard() {
       {module ? (
         renderStoreModule()
       ) : (
-      <div className="mx-auto w-full max-w-7xl rounded-2xl border border-gray-200 bg-white p-4 shadow-sm sm:p-5 lg:p-6">
-            <div className="text-center">
-              <h1 className="text-2xl font-bold tracking-tight text-gray-900 md:text-3xl lg:text-4xl">
-                Welcome back <span className="text-primary">{firstName.toUpperCase()}</span>,
-              </h1>
-            </div>
-
-            <div className="mt-5 flex flex-wrap justify-end gap-2">
-              {rangeTabs.map((tab) => {
-                const active = range === tab.key
-                return (
-                  <button
-                    key={tab.key}
-                    type="button"
-                    onClick={() => setRange(tab.key)}
-                    className={`rounded-xl border px-4 py-2 text-sm font-medium transition ${
-                      active
-                        ? 'border-primary bg-primary text-white'
-                        : 'border-gray-200 bg-white text-gray-700 hover:bg-gray-50'
-                    }`}
-                  >
-                    {tab.label}
-                  </button>
-                )
-              })}
-            </div>
-
-            <section className="mt-10">
-              <h2 className="text-xl font-semibold text-gray-900 md:text-2xl">Overview</h2>
-
-              <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-3">
-                <article className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm sm:p-5">
-                  <div className="flex items-center gap-2 text-base text-gray-500">
-                    <span className="grid h-8 w-8 place-items-center rounded-lg bg-primary-tint text-primary">
-                      <ShoppingBag size={16} />
-                    </span>
-                    Orders
-                  </div>
-                  <p className="mt-3 text-3xl font-bold text-gray-900 sm:text-4xl">{summary.orders}</p>
-                </article>
-
-                <article className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm sm:p-5">
-                  <div className="flex items-center gap-2 text-base text-gray-500">
-                    <span className="grid h-8 w-8 place-items-center rounded-lg bg-primary-tint text-primary">
-                      <Wallet size={16} />
-                    </span>
-                    Average Order Value
-                  </div>
-                  <p className="mt-3 text-3xl font-bold text-gray-900 sm:text-4xl">SAR {Number(summary.averageOrderValue || 0).toFixed(2)}</p>
-                </article>
-
-                <article className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm sm:p-5">
-                  <div className="flex items-center gap-2 text-base text-gray-500">
-                    <span className="grid h-8 w-8 place-items-center rounded-lg bg-primary-tint text-primary">
-                      <Eye size={16} />
-                    </span>
-                    Visits
-                  </div>
-                  <p className="mt-3 text-3xl font-bold text-gray-900 sm:text-4xl">{summary.visits}</p>
-                </article>
-              </div>
-
-              <div className="mt-4 grid gap-4 lg:grid-cols-[2fr_1fr]">
-                <article className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm sm:p-5">
-                  <div className="mb-4 flex items-center justify-between">
-                    <h3 className="text-lg font-semibold text-gray-900 md:text-xl">Orders and Sales</h3>
-                  </div>
-
-                  <div className="flex items-center justify-between">
-                    <div>
-                      <p className="text-base text-gray-500">Orders</p>
-                      <p className="text-3xl font-bold text-gray-900 sm:text-4xl">{summary.orders}</p>
-                    </div>
-                    <div>
-                      <p className="text-base text-gray-500">Sales</p>
-                      <p className="text-3xl font-bold text-gray-900 sm:text-4xl">SAR {Number(summary.sales || 0).toFixed(2)}</p>
-                    </div>
-                  </div>
-
-                  <div className="mt-5 h-72">
-                    <ResponsiveContainer width="100%" height="100%">
-                      <LineChart data={summary.chart}>
-                        <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" />
-                        <XAxis dataKey="label" stroke="#9CA3AF" />
-                        <YAxis stroke="#9CA3AF" />
-                        <Tooltip />
-                        <Line type="monotone" dataKey="orders" stroke="#1D4ED8" strokeWidth={2} dot={{ r: 3, fill: '#1D4ED8' }} />
-                        <Line type="monotone" dataKey="sales" stroke="#60A5FA" strokeWidth={2} dot={{ r: 3, fill: '#60A5FA' }} />
-                      </LineChart>
-                    </ResponsiveContainer>
-                  </div>
-                </article>
-
-                <article className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm sm:p-5">
-                  <div className="flex items-center justify-between">
-                    <h3 className="text-xl font-semibold text-gray-900 md:text-2xl">Top products</h3>
-                    <p className="text-sm font-semibold text-gray-500">Orders</p>
-                  </div>
-
-                  <div className="flex h-[320px] flex-col items-center justify-center text-center">
-                    <div className="grid h-20 w-20 place-items-center rounded-full bg-primary-tint text-primary">
-                      <Ticket size={34} />
-                    </div>
-                    <p className="mt-4 text-2xl font-semibold text-gray-900 md:text-3xl">No Top Products Yet</p>
-                    <p className="mt-2 max-w-xs text-lg text-gray-500">
-                      Your bestsellers will show up here once you start making sales.
-                    </p>
-                  </div>
-                </article>
-              </div>
-
-              <section className="mt-8">
-                <h3 className="text-xl font-semibold text-gray-900 md:text-2xl">Resources</h3>
-                <div className="mt-4 grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-                  <article className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
-                    <div className="flex items-center gap-3 text-base font-medium text-gray-800">
-                      <PlayCircle size={20} className="text-primary" />
-                      Video tutorials
-                    </div>
-                  </article>
-                  <article className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
-                    <div className="flex items-center gap-3 text-base font-medium text-gray-800">
-                      <BookOpen size={20} className="text-primary" />
-                      Blog
-                    </div>
-                  </article>
-                  <article className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
-                    <div className="flex items-center gap-3 text-base font-medium text-gray-800">
-                      <CircleHelp size={20} className="text-primary" />
-                      FAQs
-                    </div>
-                  </article>
-                  <article className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
-                    <div className="flex items-center gap-3 text-base font-medium text-gray-800">
-                      <MessageSquare size={20} className="text-primary" />
-                      Help center
-                    </div>
-                  </article>
-                </div>
-              </section>
-            </section>
-      </div>
+        <Overview
+          firstName={firstName}
+          rangeTabs={rangeTabs}
+          range={range}
+          onRangeChange={setRange}
+          summary={summary}
+        />
       )}
     </DashboardLayout>
   )

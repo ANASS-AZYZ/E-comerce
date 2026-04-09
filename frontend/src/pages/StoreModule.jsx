@@ -23,7 +23,7 @@ function TabHeader({ tabs, active, onChange }) {
           key={tab.key}
           type="button"
           onClick={() => onChange(tab.key)}
-          className={`border-b-2 py-4 text-xl transition ${active === tab.key ? 'border-primary font-semibold text-primary' : 'border-transparent text-slate-600 hover:text-slate-900'}`}
+          className={`border-b-2 py-4 text-sm font-medium tracking-tight transition ${active === tab.key ? 'border-primary text-primary' : 'border-transparent text-slate-600 hover:text-slate-900'}`}
         >
           {tab.label}
         </button>
@@ -36,14 +36,14 @@ function UploadBox({ hint }) {
   return (
     <div>
       {hint ? (
-        <div className="mb-3 rounded-lg border border-blue-200 bg-primary-tint px-4 py-3 text-xl text-primary">
+        <div className="mb-3 rounded-lg border border-blue-200 bg-primary-tint px-4 py-3 text-sm text-primary">
           <p className="inline-flex items-center gap-2"><Info size={16} />{hint}</p>
         </div>
       ) : null}
       <div className="grid min-h-[170px] place-items-center rounded-xl border border-slate-200 bg-white text-slate-500">
         <div className="text-center">
           <Upload size={44} className="mx-auto mb-2" />
-          <p className="text-2xl">Choose file to upload</p>
+          <p className="text-base">Choose file to upload</p>
         </div>
       </div>
     </div>
@@ -73,10 +73,10 @@ function ThemeDesigner() {
   ]
 
   return (
-    <section>
-      <h1 className="text-4xl font-semibold tracking-tight text-slate-900">Theme</h1>
+    <section className="font-sans antialiased">
+      <h1 className="text-3xl font-semibold tracking-tight text-slate-900">Theme</h1>
 
-      <div className="mt-4 rounded-xl border border-blue-200 bg-primary-tint px-4 py-3 text-xl text-primary">
+      <div className="mt-4 rounded-xl border border-blue-200 bg-primary-tint px-4 py-3 text-sm text-primary">
         <p className="inline-flex items-center gap-2"><Info size={16} />Apart from checkout settings, all other settings on this page do not apply to new themes.</p>
       </div>
 
@@ -91,7 +91,7 @@ function ThemeDesigner() {
                   key={item.key}
                   type="button"
                   onClick={() => setThemeSection(item.key)}
-                  className={`flex w-full items-center gap-3 rounded-lg border-l-4 px-3 py-2.5 text-left text-2xl transition ${active ? 'border-l-primary bg-primary-tint text-primary' : 'border-l-transparent text-slate-500 hover:bg-slate-50 hover:text-slate-700'}`}
+                  className={`flex w-full items-center gap-2.5 rounded-xl px-3 py-2.5 text-left text-sm font-medium transition ${active ? 'bg-primary text-white' : 'text-slate-500 hover:bg-primary-tint hover:text-primary'}`}
                 >
                   <Icon size={20} />
                   {item.label}
@@ -105,22 +105,22 @@ function ThemeDesigner() {
           {themeSection === 'theme-settings' ? (
             <div className="p-6">
               <section className="rounded-xl border border-slate-200">
-                <header className="border-b border-slate-200 px-4 py-3 text-3xl font-semibold text-slate-900">Logo & favicon</header>
+                <header className="border-b border-slate-200 px-4 py-3 text-xl font-semibold text-slate-900">Logo & favicon</header>
                 <p className="px-4 py-4 text-lg text-slate-600">Looking for the logo and favicon settings? They were moved to the settings page. Click <a href="#" className="font-semibold text-primary">here</a> to modify them.</p>
               </section>
 
               <section className="mt-4 rounded-xl border border-slate-200">
-                <header className="flex items-center gap-2 border-b border-slate-200 px-4 py-3 text-2xl font-semibold text-slate-900">
+                <header className="flex items-center gap-2 border-b border-slate-200 px-4 py-3 text-lg font-semibold text-slate-900">
                   <ChevronDown size={18} /> Recommended fonts
                 </header>
                 <div className="p-4">
-                  <label className="text-xl text-slate-700">Menu section font</label>
+                  <label className="text-sm font-medium text-slate-700">Menu section font</label>
                   <select className="mt-2 w-full rounded-xl border border-slate-200 px-3 py-2.5 text-lg text-slate-700">
                     <option>Cairo</option>
                     <option>Lato</option>
                   </select>
 
-                  <label className="mt-3 block text-xl text-slate-700">Preview</label>
+                  <label className="mt-3 block text-sm font-medium text-slate-700">Preview</label>
                   <div className="mt-2 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-lg text-slate-600">
                     Lorem Ipsum is simply dummy text of the printing and typesetting industry.
                   </div>
@@ -207,7 +207,7 @@ function ThemeDesigner() {
                   { label: 'Scarcity', value: scarcityEnabled, setter: setScarcityEnabled },
                 ].map((item) => (
                   <div key={item.label} className="flex items-center justify-between rounded-xl border border-slate-200 px-4 py-3">
-                    <span className="text-2xl text-slate-700">{item.label}</span>
+                    <span className="text-sm font-medium text-slate-700">{item.label}</span>
                     <Toggle checked={item.value} onChange={item.setter} />
                   </div>
                 ))}
@@ -218,15 +218,15 @@ function ThemeDesigner() {
           {themeSection === 'checkout-settings' ? (
             <div className="p-6">
               <section className="rounded-xl border border-slate-200 bg-gradient-to-r from-primary-tint to-slate-50 px-6 py-6">
-                <h3 className="text-3xl font-semibold text-slate-900">A new way to customize your checkout page</h3>
-                <p className="mt-2 max-w-2xl text-lg text-slate-600">Customize your checkout's appearance. Control colors, add your branding, and adjust layout options. No custom code needed.</p>
+                <h3 className="text-2xl font-semibold text-slate-900">A new way to customize your checkout page</h3>
+                <p className="mt-2 max-w-2xl text-sm text-slate-600">Customize your checkout's appearance. Control colors, add your branding, and adjust layout options. No custom code needed.</p>
                 <button type="button" className="mt-4 rounded-xl bg-primary px-6 py-2.5 text-sm font-semibold text-white hover:bg-primary-hover">Start customizing</button>
               </section>
 
               <section className="mt-4 rounded-xl border border-slate-200">
-                <header className="border-b border-slate-200 px-4 py-3 text-3xl font-semibold text-slate-900">Page font</header>
+                <header className="border-b border-slate-200 px-4 py-3 text-xl font-semibold text-slate-900">Page font</header>
                 <div className="p-4">
-                  <label className="text-xl text-slate-700">Font family</label>
+                  <label className="text-sm font-medium text-slate-700">Font family</label>
                   <select className="mt-2 w-full rounded-xl border border-slate-200 px-3 py-2.5 text-lg text-slate-700"><option>Lato</option></select>
                 </div>
               </section>
@@ -245,7 +245,7 @@ function ThemeDesigner() {
                 <header className="flex items-center justify-between border-b border-slate-200 px-4 py-3">
                   <div className="flex items-center gap-3">
                     <ChevronDown size={18} />
-                    <h3 className="text-3xl font-semibold text-slate-900">Section Slider</h3>
+                    <h3 className="text-xl font-semibold text-slate-900">Section Slider</h3>
                   </div>
                   <button type="button" className="rounded-full bg-red-500 p-2 text-white"><Trash2 size={16} /></button>
                 </header>
@@ -266,7 +266,7 @@ function ThemeDesigner() {
                       ))}
                     </div>
 
-                    <button type="button" onClick={() => setShowSlideModal(true)} className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3 text-xl font-semibold text-white hover:bg-primary-hover">
+                    <button type="button" onClick={() => setShowSlideModal(true)} className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-primary px-4 py-3 text-sm font-semibold text-white hover:bg-primary-hover">
                       <Plus size={18} /> Add slide
                     </button>
                   </div>
@@ -318,7 +318,7 @@ function ThemeDesigner() {
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 p-4">
           <article className="w-full max-w-5xl rounded-xl border border-slate-200 bg-white shadow-2xl">
             <header className="flex items-center justify-between border-b border-slate-200 px-4 py-3">
-              <h3 className="text-3xl font-semibold text-slate-900">Add new slide</h3>
+              <h3 className="text-2xl font-semibold text-slate-900">Add new slide</h3>
               <button type="button" onClick={() => setShowSlideModal(false)} className="rounded p-1 text-slate-500 hover:bg-slate-100"><X size={22} /></button>
             </header>
 
@@ -353,8 +353,8 @@ function ThemeDesigner() {
 
 function GenericStoreView({ title }) {
   return (
-    <section>
-      <h1 className="text-4xl font-semibold tracking-tight text-slate-900">{title}</h1>
+    <section className="font-sans antialiased">
+      <h1 className="text-3xl font-semibold tracking-tight text-slate-900">{title}</h1>
       <article className="mt-5 rounded-xl border border-slate-200 bg-white p-6 shadow-sm">
         <p className="text-lg text-slate-600">This section is ready for configuration.</p>
       </article>
