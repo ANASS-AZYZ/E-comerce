@@ -1,0 +1,59 @@
+.public-store-page {
+  min-height: 100vh;
+  background: #ffffff;
+  color: #09090b;
+  font-family: 'Inter', 'Segoe UI', Tahoma, Arial, sans-serif;
+}
+
+.public-store-loading {
+  padding: 24px;
+}
+
+.public-store-loading__bar,
+.public-store-loading__hero {
+  margin-inline: auto;
+  max-width: 1180px;
+  border-radius: 28px;
+  background: linear-gradient(90deg, #f4f4f5, #ffffff, #f4f4f5);
+  background-size: 200% 100%;
+  animation: public-store-pulse 1.4s infinite;
+}
+
+.public-store-loading__bar {
+  height: 92px;
+}
+
+.public-store-loading__hero {
+  height: 420px;
+  margin-top: 28px;
+}
+
+.storefront-section {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 76px 20px;
+}
+
+.storefront-section-title {
+  max-width: 960px;
+  margin: 0 auto 52px;
+  border-radius: 999px;
+  background: var(--store-primary);
+  padding: 13px 28px;
+  text-align: center;
+  color: #ffffff;
+  font-size: clamp(1.45rem, 3vw, 2.15rem);
+  font-weight: 900;
+  line-height: 1.15;
+}
+
+@keyframes public-store-pulse {
+  from { background-position: 200% 0; }
+  to { background-position: -200% 0; }
+}
+
+@media (max-width: 768px) {
+  .storefront-section {
+    padding: 48px 16px;
+  }
+}
